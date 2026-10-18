@@ -31,7 +31,9 @@ categories:
 
 填写完成后，点击右侧的**确定**。Wireshark 会在过滤器工具栏中生成一个名为 `QQ DNS` 的按钮，之后可以直接点击它来应用过滤器。
 
-> ![alt text](download.png) 此处插入“过滤器按钮首选项”窗口截图，画面中保留 `QQ DNS`、过滤器表达式和“确定”按钮。
+![过滤器按钮首选项](download.png)
+
+*图 1：过滤器按钮首选项，已填写 `QQ DNS` 标签和过滤器表达式。*
 
 如果只是临时使用，也可以关闭设置窗口，直接把下面的表达式输入顶部过滤框，然后按回车：
 
@@ -52,7 +54,9 @@ dns.qry.name contains "qq"
 
 如果等到 QQ 已经启动很久之后才开始抓包，系统可能已经使用了缓存中的 DNS 结果，此时不一定能看到新的 DNS 查询。过滤器没有结果时，可以先确认选对了网络接口，并检查抓包是否确实覆盖了 QQ 启动或联网的时间段。
 
-> ![alt text](download2.png)此处插入 Wireshark 主界面截图，显示已应用 `dns.qry.name contains "qq"`，并能看到筛选后的数据包。
+![应用 QQ DNS 过滤器后的 Wireshark 主界面](download2.png)
+
+*图 2：应用 `dns.qry.name contains "qq"` 后的 Wireshark 主界面。*
 
 ## 三、从 DNS 响应中找到服务器 IP
 
@@ -71,7 +75,9 @@ Domain Name System
 
 记下响应中的 IP 地址，并同时记录域名、记录类型和抓包时间。这样后续回看时，能够分清哪个 IP 对应哪个 DNS 查询。
 
-> ![alt text](PixPin_2026-10-18_21-55-47.png) 此处插入 DNS 响应包的展开截图，突出显示 `Domain Name System`、`Answers` 和返回的 IP 地址。
+![DNS 响应中的 Answers 和服务器 IP](PixPin_2026-10-18_21-55-47.png)
+
+*图 3：DNS 响应包中展开 `Answers` 后看到的服务器 IP。*
 
 也可以使用下面的过滤器只观察 DNS 响应：
 
@@ -113,7 +119,9 @@ ip.addr == 203.205.255.1 || ip.addr == 203.205.255.2
 ipv6.addr == 240e:ff:e020:966:0:0:0:1
 ```
 
-> ![alt text](PixPin_2026-10-18_21-56-11.png)此处插入顶部过滤框输入 `ip.addr == 服务器IP` 后的结果截图，显示筛选出的后续通信。
+![按服务器 IP 筛选后的数据包](PixPin_2026-10-18_21-56-11.png)
+
+*图 4：使用 `ip.addr == 服务器IP` 筛选后的后续通信。*
 
 ## 五、为什么这个方法不能代表 QQ 的全部流量
 
